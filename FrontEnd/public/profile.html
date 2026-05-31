@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ học viên — KhoaHocOnl</title>
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="KhoaHocOnl" />
+  <meta property="og:title"       content="Hồ sơ học viên — KhoaHocOnl" />
+  <meta property="og:description" content="Cập nhật thông tin cá nhân và quản lý tài khoản học viên của bạn." />
+  <meta property="og:url"         content="https://khoahoconl.onrender.com/profile.html" />
+  <meta property="og:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta property="og:locale"      content="vi_VN" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Hồ sơ học viên — KhoaHocOnl" />
+  <meta name="twitter:description" content="Cập nhật thông tin cá nhân và quản lý tài khoản." />
+  <meta name="twitter:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta name="description"         content="Cập nhật thông tin cá nhân và quản lý tài khoản học viên của bạn." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="../src/assets/css/style.css" />
+  <link rel="stylesheet" href="../src/assets/css/course.css" />
+  <link rel="stylesheet" href="../src/assets/css/profile.css" />
+</head>
+<body>
+  <header>
+    <a href="menu.html" class="logo">
+      <i class="fas fa-graduation-cap"></i> KhoaHoc<span>Onl</span>
+    </a>
+    <nav class="navbar">
+      <a href="menu.html">Trang chủ</a>
+      <a href="course.html">Khóa học</a>
+    </nav>
+    <div class="icons">
+      <a href="wishlist.html" class="fas fa-heart" title="Danh sách yêu thích"></a>
+      <a href="login.html" class="fa-solid fa-door-open" data-logout="true" title="Đăng xuất"></a>
+      <span id="userInfo" style="margin-left:10px;font-weight:bold;font-size:1.4rem;color:#0f172a;"></span>
+    </div>
+  </header>
+
+  <div class="profile-container">
+
+    <!-- Sidebar -->
+    <div class="profile-sidebar">
+      <div class="profile-sidebar-header">
+        <div class="profile-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <p class="profile-sidebar-name" id="p-username">Đang tải...</p>
+        <p class="profile-sidebar-role" id="p-role">Học viên</p>
+      </div>
+      <div class="profile-info-body">
+        <div class="profile-info-row">
+          <span class="profile-info-label">Email</span>
+          <span class="profile-info-value" id="p-email">Đang tải...</span>
+        </div>
+        <div class="profile-info-row">
+          <span class="profile-info-label">Trạng thái</span>
+          <span class="profile-info-value" id="p-status">Đang tải...</span>
+        </div>
+        <div class="profile-info-row">
+          <span class="profile-info-label">Quyền hạn</span>
+          <span class="profile-info-value" id="p-role-detail">Học viên</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main panel -->
+    <div class="profile-main">
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(event, 'courses')">
+          <i class="fas fa-book-open" style="margin-right:6px;"></i>Khóa học của tôi
+        </div>
+        <div class="tab" onclick="switchTab(event, 'orders')">
+          <i class="fas fa-receipt" style="margin-right:6px;"></i>Lịch sử đơn hàng
+        </div>
+      </div>
+
+      <!-- Courses tab -->
+      <div id="courses" class="tab-content active">
+        <p id="courseCount" class="course-count" style="color:#64748b;margin-bottom:16px;">Đang tải thông tin...</p>
+        <div id="purchasedCourseList" class="purchased-course-list">
+          <div class="course-item loading">Vui lòng chờ trong giây lát...</div>
+        </div>
+      </div>
+
+      <!-- Orders tab -->
+      <div id="orders" class="tab-content">
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>Mã đơn</th>
+              <th>Ngày mua</th>
+              <th>Tổng tiền</th>
+              <th>Ghi chú</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="orderListBody">
+            <tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:24px;">Đang tải lịch sử đơn hàng...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(e, tabId) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    // Sync username to header
+    (function() {
+      const u = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+      if (u) {
+        const el = document.getElementById('userInfo');
+        if (el) el.textContent = u.username || '';
+      }
+    })();
+  </script>
+  <script src="../src/js/course.js"></script>
+  <script src="../src/js/profile.js"></script>
+  <script src="../src/js/logout.js"></script>
+  <script src="../src/js/dark-mode.js"></script>
+</body>
+</html>

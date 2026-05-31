@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng Nhập — KhoaHocOnl</title>
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="KhoaHocOnl" />
+  <meta property="og:title"       content="Đăng nhập — KhoaHocOnl" />
+  <meta property="og:description" content="Đăng nhập vào KhoaHocOnl để tiếp tục hành trình học tập của bạn." />
+  <meta property="og:url"         content="https://khoahoconl.onrender.com/login.html" />
+  <meta property="og:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta property="og:locale"      content="vi_VN" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Đăng nhập — KhoaHocOnl" />
+  <meta name="twitter:description" content="Đăng nhập vào KhoaHocOnl để tiếp tục học tập." />
+  <meta name="twitter:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta name="description"         content="Đăng nhập vào KhoaHocOnl để tiếp tục hành trình học tập của bạn." />
+
+  <!-- Performance hints -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  
+  <!-- CSS dùng chung -->
+  <link rel="stylesheet" href="../src/assets/css/login.css" />
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="menu.html">
+      <i class="fas fa-graduation-cap"></i> KhoaHoc<span>Onl</span>
+    </a>
+  </header>
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <section class="form-container">
+    <h1>Đăng Nhập</h1>
+
+    <form id="loginForm" method="POST">
+      <div class="input-container">
+        <input type="email" placeholder="Email" id="email" name="email" required />
+      </div>
+      <div class="input-container password-container">
+        <input type="password" placeholder="Mật khẩu" id="password" name="password" required />
+        <button
+          type="button"
+          class="toggle-password"
+          id="togglePassword"
+          aria-label="Hiện mật khẩu"
+          aria-pressed="false"
+        >
+          <i class="fas fa-eye" aria-hidden="true"></i>
+        </button>
+      </div>
+      <button type="submit" class="btn">Đăng Nhập</button>
+      <p class="register-link">
+        Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a>
+      </p>
+    </form>
+
+    <!-- Divider -->
+    <div class="auth-divider">hoặc</div>
+
+    <!-- Google Sign-In button -->
+    <div id="g_id_onload"
+         data-client_id="YOUR_GOOGLE_CLIENT_ID"
+         data-callback="handleGoogleCredential"
+         data-auto_prompt="false">
+    </div>
+    <div class="g_id_signin"
+         data-type="standard"
+         data-shape="rectangular"
+         data-theme="outline"
+         data-text="signin_with"
+         data-size="large"
+         data-locale="vi"
+         data-width="100%">
+    </div>
+    <p id="google-login-msg" style="margin-top:8px;font-size:13px;color:#dc3545;text-align:center;"></p>
+  </section>
+
+  <script src="../src/js/login.js"></script>
+  <script src="../src/js/dark-mode.js"></script>
+</body>
+</html>

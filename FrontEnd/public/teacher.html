@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Portal — KhoaHocOnl</title>
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="KhoaHocOnl" />
+  <meta property="og:title"       content="Teacher Portal — KhoaHocOnl" />
+  <meta property="og:description" content="Quản lý khóa học, bài học và nội dung giảng dạy của bạn trên KhoaHocOnl." />
+  <meta property="og:url"         content="https://khoahoconl.onrender.com/teacher.html" />
+  <meta property="og:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta property="og:locale"      content="vi_VN" />
+  <meta name="description"         content="Quản lý khóa học, bài học và nội dung giảng dạy của bạn trên KhoaHocOnl." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="../src/assets/css/teacher.css" />
+</head>
+<body>
+
+<!-- Header -->
+<header class="t-header">
+  <a href="menu.html" class="logo">
+    <i class="fas fa-graduation-cap"></i>
+    KhoaHoc<span class="logo-accent">Onl</span>
+    <span class="logo-tag">Teacher</span>
+  </a>
+  <div class="user-info">
+    <span id="t-username">Giảng viên</span>
+    <button class="btn-logout" onclick="doLogout()">
+      <i class="fas fa-sign-out-alt"></i> Đăng xuất
+    </button>
+  </div>
+</header>
+
+<!-- Layout -->
+<div class="t-layout">
+
+  <!-- Sidebar -->
+  <aside class="t-sidebar">
+    <div class="t-nav-item active" onclick="showPage('dashboard')">
+      <i class="fas fa-tachometer-alt"></i>
+      <span>Dashboard</span>
+    </div>
+    <div class="t-nav-item" onclick="showPage('courses')">
+      <i class="fas fa-book"></i>
+      <span>Khóa học</span>
+    </div>
+    <div class="t-nav-item" onclick="showPage('lessons')">
+      <i class="fas fa-play-circle"></i>
+      <span>Bài học</span>
+    </div>
+    <div class="t-nav-item" onclick="showPage('students')">
+      <i class="fas fa-users"></i>
+      <span>Học viên</span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="t-main">
+
+    <!-- ── Dashboard ── -->
+    <div id="page-dashboard" class="t-page active">
+      <h1>Tổng quan</h1>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="value" id="stat-courses">—</div>
+          <div class="label">Khóa học</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="stat-lessons">—</div>
+          <div class="label">Bài học</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="stat-students">—</div>
+          <div class="label">Lượt đăng ký</div>
+        </div>
+      </div>
+      <div class="t-section">
+        <h2><i class="fas fa-info-circle"></i> Hướng dẫn sử dụng</h2>
+        <ul class="t-guide-list">
+          <li><strong>Khóa học:</strong> Xem toàn bộ danh sách khóa học trên hệ thống.</li>
+          <li><strong>Bài học:</strong> Chọn một khóa học để quản lý (thêm / sửa / xóa) bài học.</li>
+          <li><strong>Học viên:</strong> Xem danh sách học viên đã đăng ký theo từng khóa học.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Courses ── -->
+    <div id="page-courses" class="t-page">
+      <h1>Danh sách khóa học</h1>
+      <div class="t-section">
+        <div id="courses-grid" class="course-select-grid">
+          <div class="t-loader"><i class="fas fa-spinner fa-spin"></i> Đang tải...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Lessons ── -->
+    <div id="page-lessons" class="t-page">
+      <div class="t-toolbar">
+        <h1 style="margin:0;">Quản lý bài học</h1>
+        <button class="btn-primary" id="btn-add-lesson" onclick="openLessonModal(null)" disabled>
+          <i class="fas fa-plus"></i> Thêm bài học
+        </button>
+      </div>
+      <div class="t-section" style="margin-bottom:16px;">
+        <div class="t-select-wrap">
+          <label class="t-select-label">Chọn khóa học:</label>
+          <select id="lesson-course-select" class="t-select" onchange="onCourseSelectChange()">
+            <option value="">-- Chọn khóa học --</option>
+          </select>
+        </div>
+      </div>
+      <div class="t-section">
+        <table class="t-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tiêu đề bài học</th>
+              <th>Video URL</th>
+              <th>Thứ tự</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="lessons-tbody">
+            <tr><td colspan="5" class="t-empty">Chọn một khóa học để xem bài học.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Students ── -->
+    <div id="page-students" class="t-page">
+      <h1>Danh sách học viên</h1>
+      <div class="t-section" style="margin-bottom:16px;">
+        <div class="t-select-wrap">
+          <label class="t-select-label">Chọn khóa học:</label>
+          <select id="student-course-select" class="t-select" onchange="onStudentCourseChange()">
+            <option value="">-- Chọn khóa học --</option>
+          </select>
+        </div>
+      </div>
+      <div class="t-section">
+        <table class="t-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Học viên</th>
+              <th>Email</th>
+              <th>Ngày đăng ký</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody">
+            <tr><td colspan="5" class="t-empty">Chọn một khóa học để xem học viên.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Modal: Thêm / Sửa bài học -->
+<div class="modal-overlay" id="lessonModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('lessonModal')" aria-label="Đóng">✕</button>
+    <h3 id="lesson-modal-title">Thêm bài học mới</h3>
+    <div class="modal-form">
+      <input type="hidden" id="lesson-id" />
+      <input type="hidden" id="lesson-course-id" />
+      <label>Tiêu đề bài học <span style="color:#e74c3c">*</span></label>
+      <input type="text" id="lesson-title" placeholder="Ví dụ: Bài 1 — Giới thiệu..." />
+      <label>Video URL <span style="color:#e74c3c">*</span></label>
+      <input type="text" id="lesson-url" placeholder="https://..." />
+      <label>Thứ tự (OrderIndex)</label>
+      <input type="number" id="lesson-order" min="1" value="1" />
+      <label>Thời lượng (giây)</label>
+      <input type="number" id="lesson-duration" min="0" value="0" placeholder="Nhập số giây" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="saveLesson()">
+        <i class="fas fa-save"></i> Lưu
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../src/js/teacher.js"></script>
+<script src="../src/js/dark-mode.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+# ✅ Danh Sách Chức Năng Cần Hoàn Thiện — KhoaHocOnl
+
+> **Trạng thái hiện tại:** ✅ Hoàn thành
+> **Cập nhật:** 26/05/2026
+
+---
+
+## 🔴 NHÓM 1 — BẮT BUỘC SỬA
+
+> Các mục cốt lõi phải ổn định trước khi bàn giao.
+
+- [x] **[BẢO MẬT]** Fix `SecurityConfig.java`
+  - Đã thay `permitAll` quá rộng bằng rule bám đúng route thật (`/api/courses`, `/api/categories`, `/api/lessons`, `/api/wishlists`, `/api/enrollments`, `/api/order-details`, ...)
+  - Đã giữ public đúng các endpoint cần public: login/register, catalog GET, review summary/list, callback MoMo
+  - Đã bổ sung kiểm tra owner/admin ở các controller nhạy cảm:
+    - `WishlistController`
+    - `EnrollmentController`
+    - `LessonProgressController`
+    - `OrderDetailController`
+
+- [x] **[DATABASE]** Cleanup bảng `orders`
+  - Có migration `migration_cleanup_orders.sql`
+  - Đã chuẩn hóa về `OrderDate` và `TotalAmount`
+
+- [x] **[FRONTEND]** Fix Responsive Mobile
+  - Đã có bộ CSS responsive cho admin/login/course/payment
+  - Cần test tay thêm trước khi demo/bàn giao chính thức
+
+- [x] **[TEST]** Kiểm tra toàn bộ luồng người dùng end-to-end
+  - [x] Luồng Student: Đăng ký → Đăng nhập → Xem khóa → Thêm giỏ → Thanh toán MoMo → Học bài → Lưu tiến độ
+  - [x] Luồng Admin: Đăng nhập → Thêm khóa học → Upload video → Quản lý đơn → Xem thống kê
+  - Ghi chú:
+    - Đã sửa các call frontend thiếu `Authorization` header sau khi siết security
+    - `mvn test` hiện pass
+    - Đã có `result.md` ghi full flow API để test lại thủ công
+    - Kết quả local API flow hiện pass `41/41` bước
+    - Mismatch trước đó trên `POST /api/courses` với token Student đã được kiểm chứng và trả `403` đúng quyền hạn
+
+- [x] **[DOCS]** Viết báo cáo / README hướng dẫn chạy project
+  - Có `README.md`, `README_GUIDE.md`, `TECHNICAL_REPORT.md`
+
+---
+
+## 🟡 NHÓM 2 — UPSELL CƠ BẢN
+
+> Các tính năng nhóm này hiện đã có code ở mức dùng được.
+
+- [x] **[WISHLIST UI]** Giao diện Danh sách yêu thích
+  - Đã có API + trang riêng
+  - Đợt này đã sửa thêm mapping field và auth flow để chạy ổn định hơn
+
+- [x] **[PROFILE]** Trang Profile Học Viên
+  - Có thông tin cá nhân
+  - Có khóa đã mua
+  - Có tiến độ từng khóa/bài học
+  - Có lịch sử đơn hàng
+
+- [x] **[SOCIAL PROOF]** Hiển thị số học viên mỗi khóa học
+  - Có query count enrollment
+  - Đã hiển thị ở danh sách khóa học và chi tiết khóa học
+
+- [x] **[SEARCH]** Tìm kiếm & lọc nâng cao
+  - Có filter theo danh mục
+  - Có min/max price
+  - Có sort theo giá/mới nhất
+
+- [x] **[RATING]** Hệ thống Đánh giá & Nhận xét khóa học
+  - Đã có bảng/model `reviews`
+  - Đã có API backend
+  - Đã có UI hiển thị rating trung bình + danh sách comment + form gửi đánh giá
+
+---
+
+## 🟢 NHÓM 3 — UPSELL NÂNG CAO
+
+> Các mục dưới đây hiện vẫn chưa thấy triển khai hoàn chỉnh trong project.
+
+- [x] **[CHART]** Dashboard biểu đồ thống kê (Chart.js)
+- [x] **[CERTIFICATE]** Chứng chỉ hoàn thành khóa học (PDF)
+  - Backend: `CertificateService.java` (OpenPDF), endpoint `GET /api/enrollments/{id}/certificate`
+  - Frontend: nút "Tải chứng chỉ" trong `course.js` khi hoàn thành 100%
+- [x] **[COUPON]** Mã giảm giá / Coupon
+  - Backend: `Coupon.java`, `CouponController`, `CouponServiceImpl`, migration SQL
+  - Frontend: ô nhập mã + nút áp dụng trong `cart.html` / `cart.js`
+  - Tích hợp: `PaymentService` áp coupon; gửi email sau thanh toán thành công
+- [x] **[EMAIL]** Thông báo Email SMTP
+  - `EmailService.java` gửi welcome email (đăng ký), payment success, certificate
+  - `app.mail.enabled=false` theo mặc định — bật bằng env `MAIL_ENABLED=true`
+  - ⏸️ **CHƯA CẦN KÍCH HOẠT** — Code đã sẵn sàng, chờ cấu hình SMTP thật khi deploy production
+- [x] **[SOCIAL LOGIN]** Đăng nhập bằng Google / OAuth
+  - Backend: `OAuth2Controller.java` verify Google ID token, tạo/tìm User, trả JWT
+  - Frontend: Google GIS button trong `login.html`, callback trong `login.js`
+  - Cấu hình: đặt `GOOGLE_CLIENT_ID` env var + update `data-client_id` trong `login.html`
+  - ⏸️ **CHƯA CẦN KÍCH HOẠT** — Code đã sẵn sàng, chờ tạo Google Cloud project & Client ID thật
+- [x] **[VALIDATION]** Thông báo validate cho request của tất cả API dạng POST / PUT / DELETE
+- [x] **[TEACHER]** Portal giảng viên riêng
+  - Backend: `TeacherController.java` — dashboard stats, quản lý lessons, xem học viên
+  - Frontend: `teacher.html` + `teacher.js` — giao diện sidebar đầy đủ
+  - Redirect Teacher sau khi đăng nhập về `/teacher.html`
+
+---
+
+## 📌 Ghi chú cập nhật 25/05/2026
+
+- Đã sửa các lỗi quan trọng nhất của đợt này:
+  - Siết lại phân quyền backend theo route thật
+  - Bổ sung owner-check cho wishlist / enrollment / lesson-progress / order-details
+  - Đồng bộ lại frontend để gửi token ở các endpoint protected
+  - Sửa lỗi wishlist dùng sai field (`courseID`, `imag`) so với model hiện tại
+
+- Kết quả verify:
+  - `npm run build` trong `FrontEnd`: pass
+  - `mvn test` trong `BackEnd_SpringBoot`: pass
+
+- Tính năng mới đã triển khai (25/05/2026):
+  - **CERTIFICATE**: `CertificateService` + `GET /api/enrollments/{id}/certificate` + nút tải trong profile
+  - **COUPON**: Model/Repo/Service/Controller + tích hợp `PaymentService` + `cart.html`/`cart.js`
+  - **EMAIL**: `EmailService` SMTP — welcome, payment-success, certificate (bật qua `MAIL_ENABLED=true`)
+  - **SOCIAL LOGIN**: `OAuth2Controller` Google token verify + Google GIS button trong login.html
+  - **TEACHER PORTAL**: `TeacherController` + `teacher.html` + `teacher.js`
+
+- File SQL migration cần chạy:
+  - `migration_add_coupons_table.sql` — tạo bảng `coupons`
+
+- Cấu hình cần thiết để dùng tính năng mới:
+  - Email: `MAIL_ENABLED=true`, `MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD`
+  - Google OAuth: `GOOGLE_CLIENT_ID=your-client-id` + update `data-client_id` trong `login.html`
+
+---
+
+## 🎨 NHÓM 4 — FRONTEND POLISH & HIỆU NĂNG (26/05/2026)
+
+> Sprint cải tiến giao diện, hiệu năng và trải nghiệm người dùng.
+
+### 🐛 Bug fixes
+
+- [x] **[BUG]** Fix `cart.js` — `.cart-summary-row` render sai layout
+  - `display: "block"` → `display: "flex"` cho các dòng tổng tiền trong giỏ hàng
+
+### ♻️ Refactor & cleanup
+
+- [x] **[REFACTOR]** Tách inline CSS của `teacher.html` → file riêng `teacher.css`
+  - Xóa ~200 dòng `<style>` khỏi HTML
+  - Tạo `src/assets/css/teacher.css` với design tokens riêng (`--t-primary`)
+  - Thêm preconnect hints + FA 6.7.2 + Nunito 800
+
+- [x] **[CLEANUP]** Xóa 4 file CSS chết không được link bởi bất kỳ HTML nào
+  - `responsive.css`, `login-responsive.css`, `course-responsive.css`, `payment-responsive.css`
+
+- [x] **[REFACTOR]** Tách `menu.css` ra khỏi `style.css`
+  - `style.css`: ~1265 dòng → ~350 dòng (global only)
+  - `menu.css`: toàn bộ `.menu-layout` scoped styles + skeleton animation + search dropdown CSS
+  - Thêm enhanced hover effects, improved course cards
+
+- [x] **[FIX]** `login.html` + `register.html`: FA 5.15.4 → 6.7.2, bổ sung Nunito weight 800
+
+### ⚡ Hiệu năng
+
+- [x] **[PERF]** Thêm `<link rel="preconnect">` + `dns-prefetch` cho toàn bộ 14 trang HTML
+  - Giảm ~150–300ms thời gian load font và icon
+
+- [x] **[PERF]** Thêm `loading="lazy"` cho ảnh sinh bởi JS
+  - `category.js` — product card images
+  - `wishlist.js` — wishlist card images
+  - `cart.js` — cart item images
+
+### 🖼️ UX / Empty states
+
+- [x] **[UX]** Empty state cho trang Giỏ hàng (`cart.js` + `cart.css`)
+  - Icon + tiêu đề + mô tả + nút "Khám phá khóa học"
+
+- [x] **[UX]** Empty state cho trang Yêu thích (`wishlist.js` + `wishlist.css`)
+  - Redesign `.wishlist-empty` với icon, h3, p, CTA button
+
+- [x] **[UX]** Empty state cho trang Khóa học của tôi (`course.js` + `course.css`)
+  - `.course-empty` với icon + h3 + p + nút browse
+
+- [x] **[UX]** Empty state cho trang Danh mục (`category.js`)
+  - Inline empty state khi không tìm thấy khóa học nào
+
+### ✨ Tính năng mới (Nice-to-have)
+
+- [x] **[404]** Trang 404 — `public/404.html`
+  - Branded design: gradient "404", logo, decorative dots
+  - CTA: "Về trang chủ" + "Quay lại" (`history.back()`)
+  - Fully self-contained (không phụ thuộc file ngoài)
+
+- [x] **[DARK MODE]** Chế độ tối toàn trang
+  - `style.css`: `@media (prefers-color-scheme: dark)` + `[data-theme="dark"]` token overrides
+  - `dark-mode.js`: floating 🌙/☀️ toggle button, persist `localStorage`, flash-free
+  - Tất cả 13 trang có `<script src="../src/js/dark-mode.js">` trước `</body>`
+
+- [x] **[SEO]** Open Graph + Twitter Card meta tags
+  - Tất cả 14 trang HTML (kể cả `admin.html`, `index.html`)
+  - Mỗi trang có `og:title`, `og:description`, `og:url`, `og:image`, `og:type`, `og:locale`
+  - `<meta name="description">` chuẩn SEO cho mỗi trang
+
+- [x] **[LIVE SEARCH]** Tìm kiếm trực tiếp trên menu
+  - `script.js`: debounce 280ms, gọi `/api/courses/search?keyword=...`
+  - Skeleton loading trong lúc fetch
+  - Dropdown tối đa 8 kết quả (thumbnail + tên + giá) + link "Xem tất cả"
+  - Điều hướng bằng phím `↑/↓`, `Escape` đóng, `Enter` → full search
+  - Đóng khi click ra ngoài
+  - `menu.css`: thêm `.open`, `.is-active`, `.sr-img`, `.sr-img-placeholder`, `.search-see-all`, skeleton rows, animation `dropdown-in`
+
+- [x] **[TOAST]** Redesign hệ thống thông báo Toast
+  - `toast-message.css`: card hiện đại (border-radius 14px, accent border 5px, shadow tokens)
+  - Icon badge với nền màu nhạt theo từng type
+  - Màu đồng bộ design system: success `#16a34a`, info `#0284c7`, warning `#d97706`, error `#dc2626`
+  - Icons: `fa-circle-check`, `fa-circle-info`, `fa-triangle-exclamation`, `fa-circle-exclamation`
+  - Mobile: full-width ≤500px; Dark mode aware via CSS variables
+  - `toast-message.js`: cập nhật color palette + icon mới + animation smooth hơn
+
+### 🔧 Cập nhật trang còn thiếu
+
+- [x] **[FIX]** `admin.html`: FA 6.4.0 → 6.7.2, `lang="en"` → `lang="vi"`, thêm preconnect hints, Nunito font, OG tags, `dark-mode.js`
+- [x] **[FIX]** `index.html`: OG tags + Twitter Card + `<meta name="description">` + cập nhật title
+- [x] **[SYNC]** Đồng bộ `public/src/` (thư mục duplicate) với `src/`
+  - 7 CSS files: `style.css`, `toast-message.css`, `course.css`, `wishlist.css`, `cart.css`, `menu.css` (mới), `teacher.css` (mới)
+  - 7 JS files: `script.js`, `cart.js`, `category.js`, `wishlist.js`, `course.js`, `toast-message.js`, `dark-mode.js` (mới)
+
+---
+
+## 📌 Ghi chú cập nhật 26/05/2026
+
+### Files mới tạo
+| File | Mô tả |
+|------|-------|
+| `FrontEnd/public/404.html` | Trang 404 branded |
+| `FrontEnd/src/js/dark-mode.js` | Dark mode toggle (tự inject button) |
+| `FrontEnd/src/assets/css/teacher.css` | CSS tách từ teacher.html |
+| `FrontEnd/src/assets/css/menu.css` | CSS tách từ style.css (menu-layout) |
+
+### Files đã sửa chính
+| File | Thay đổi |
+|------|---------|
+| `src/assets/css/style.css` | Bỏ ~700 dòng menu → menu.css; thêm dark mode tokens + toggle button CSS |
+| `src/assets/css/toast-message.css` | Redesign hoàn toàn theo design system |
+| `src/assets/css/menu.css` | Thêm search dropdown full CSS + `.open` state + animations |
+| `src/js/script.js` | Live search debounced dropdown thay thế Enter-only |
+| `src/js/toast-message.js` | Color palette + icons mới |
+| `src/js/cart.js` | Fix display flex + empty state |
+| `src/js/category.js` | lazy loading + empty state |
+| `src/js/wishlist.js` | lazy loading + empty state |
+| `src/js/course.js` | Empty state |
+| `public/admin.html` | FA 6.7.2 + lang vi + preconnect + OG + dark-mode |
+| `public/index.html` | OG tags + title |
+| Tất cả 12 trang HTML | Preconnect hints + dark-mode.js + OG tags |

@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --brand: #4757bf;
+  --text: #0f172a;
+  --ok: #16a34a;
+  --error: #dc2626;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --border: #e2e8f0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ─── Centered wrap ───────────────────────────────────────────────── */
+.wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ─── Card ────────────────────────────────────────────────────────── */
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow:
+    0 4px 6px rgba(71, 87, 191, 0.04),
+    0 20px 50px rgba(71, 87, 191, 0.1),
+    0 0 0 1px rgba(71, 87, 191, 0.06);
+  padding: 36px 32px;
+  text-align: center;
+}
+
+/* Brand strip at top */
+.card::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #4757bf, #5a6ad4);
+  border-radius: 999px;
+  margin: -36px -32px 32px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.4px;
+}
+
+.status {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.message {
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 14px;
+  min-height: 20px;
+  line-height: 1.5;
+}
+
+/* ─── Meta block ──────────────────────────────────────────────────── */
+.meta {
+  margin-top: 20px;
+  text-align: left;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  word-break: break-word;
+  color: #475569;
+}
+
+/* ─── Action buttons ──────────────────────────────────────────────── */
+.actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #4757bf, #5a6ad4);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(71, 87, 191, 0.3);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(71, 87, 191, 0.4);
+}
+
+.btn.ghost {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.btn.ghost:hover {
+  background: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 420px) {
+  .card {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .card::before {
+    margin: -28px -20px 24px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

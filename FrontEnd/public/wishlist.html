@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách yêu thích — KhoaHocOnl</title>
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="KhoaHocOnl" />
+  <meta property="og:title"       content="Danh sách yêu thích — KhoaHocOnl" />
+  <meta property="og:description" content="Quản lý những khóa học bạn đã lưu yêu thích trên KhoaHocOnl." />
+  <meta property="og:url"         content="https://khoahoconl.onrender.com/wishlist.html" />
+  <meta property="og:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta property="og:locale"      content="vi_VN" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Danh sách yêu thích — KhoaHocOnl" />
+  <meta name="twitter:description" content="Quản lý những khóa học bạn đã lưu yêu thích." />
+  <meta name="twitter:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta name="description"         content="Quản lý những khóa học bạn đã lưu yêu thích trên KhoaHocOnl." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="../src/assets/css/style.css" />
+  <link rel="stylesheet" href="../src/assets/css/wishlist.css" />
+</head>
+<body>
+  <header>
+    <a href="menu.html" class="logo">
+      <i class="fas fa-graduation-cap"></i> KhoaHoc<span>Onl</span>
+    </a>
+    <nav class="navbar">
+      <a href="menu.html">Trang chủ</a>
+      <a href="category.html">Khóa học</a>
+    </nav>
+    <div class="icons">
+      <a href="cart.html" class="fas fa-shopping-cart" title="Giỏ hàng"></a>
+      <a href="login.html" class="fa-solid fa-door-open" data-logout="true" title="Đăng xuất"></a>
+      <span id="userInfo" style="margin-left:10px;font-weight:bold;font-size:1.4rem;"></span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="wishlist-hero">
+    <h1>Danh sách <span>yêu thích</span></h1>
+    <p>Các khóa học bạn đã lưu lại để tham khảo.</p>
+  </div>
+
+  <!-- Grid -->
+  <div id="wishlistContainer" class="wishlist-grid">
+    <p style="color:#94a3b8;text-align:center;grid-column:1/-1;padding:32px 0;">Đang tải danh sách...</p>
+  </div>
+
+  <script>
+    (function() {
+      const u = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+      if (u) {
+        const el = document.getElementById('userInfo');
+        if (el) el.textContent = u.username || '';
+      }
+    })();
+  </script>
+  <script src="../src/js/wishlist.js"></script>
+  <script src="../src/js/logout.js"></script>
+  <script src="../src/js/dark-mode.js"></script>
+</body>
+</html>

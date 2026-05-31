@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng Ký — KhoaHocOnl</title>
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="KhoaHocOnl" />
+  <meta property="og:title"       content="Đăng ký — KhoaHocOnl" />
+  <meta property="og:description" content="Tạo tài khoản miễn phí và bắt đầu học hàng trăm khóa học chất lượng cao." />
+  <meta property="og:url"         content="https://khoahoconl.onrender.com/register.html" />
+  <meta property="og:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta property="og:locale"      content="vi_VN" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Đăng ký — KhoaHocOnl" />
+  <meta name="twitter:description" content="Tạo tài khoản miễn phí và bắt đầu học ngay hôm nay." />
+  <meta name="twitter:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta name="description"         content="Tạo tài khoản miễn phí và bắt đầu học hàng trăm khóa học chất lượng cao." />
+
+  <!-- Performance hints -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  
+  <!-- CSS dùng chung -->
+  <link rel="stylesheet" href="../src/assets/css/register.css" />
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="menu.html">
+      <i class="fas fa-graduation-cap"></i> KhoaHoc<span>Onl</span>
+    </a>
+  </header>
+
+  <section class="form-container">
+    <h1>Đăng Ký</h1>
+    <!-- Thêm action="#" để tránh gửi form theo mặc định -->
+    <form id="registerForm" method="POST" action="#">
+      <div class="input-container">
+        <input type="text" placeholder="Tên người dùng" id="username" name="username" required />
+      </div>
+      <div class="input-container">
+        <input type="email" placeholder="Email" id="email" name="email" required />
+      </div>
+      <div class="input-container">
+        <input type="password" placeholder="Mật khẩu" id="password" name="password" required />
+      </div>
+      <div class="input-container">
+        <input type="password" placeholder="Xác nhận mật khẩu" id="confirmPassword" name="confirm_password" required />
+      </div>
+      <button type="submit" class="btn">Đăng Ký</button>
+      <p class="login-link">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+    </form>
+  </section>
+
+  <script src="../src/js/register.js"></script>
+  <script src="../src/js/dark-mode.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+/* ─── Cart page ───────────────────────────────────────────────────── */
+.cart-hero {
+  padding: 100px 5% 24px;
+  text-align: center;
+}
+
+.cart-hero h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.cart-hero p {
+  font-size: 1.6rem;
+  color: #64748b;
+}
+
+/* ─── Cart wrapper ────────────────────────────────────────────────── */
+.cart-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 5% 60px;
+}
+
+/* ─── Table ───────────────────────────────────────────────────────── */
+.cart-table-wrap {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.cart table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart th,
+.cart td {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 1.5rem;
+}
+
+.cart th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cart td {
+  border-bottom: 1px solid #f1f5f9;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+.cart tr:last-child td {
+  border-bottom: none;
+}
+
+.cart tr:hover td {
+  background: #fafcff;
+}
+
+.cart td img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.cart .remove-btn {
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cart .remove-btn:hover {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ─── Coupon section ─────────────────────────────────────────────── */
+.coupon-section {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.coupon-section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coupon-section-title i {
+  color: #4757bf;
+}
+
+.coupon-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.coupon-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 14px;
+  font-size: 1.5rem;
+  font-family: 'Nunito', sans-serif;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coupon-input:focus {
+  border-color: #4757bf;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(71, 87, 191, 0.1);
+}
+
+.btn-coupon-apply {
+  padding: 10px 20px;
+  background: #4757bf;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-coupon-apply:hover {
+  background: #3346a8;
+  transform: translateY(-1px);
+}
+
+.btn-coupon-remove {
+  padding: 10px 16px;
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.btn-coupon-remove:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+.coupon-msg {
+  margin-top: 8px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+/* ─── Summary box ─────────────────────────────────────────────────── */
+.cart-summary {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 1.5rem;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cart-summary-row:last-of-type {
+  border-bottom: none;
+}
+
+.cart-summary-row.total {
+  padding-top: 14px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.cart-summary-row.discount {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.cart-summary-row.discount span:last-child::before {
+  content: "- ";
+}
+
+.cart-pay-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  background: linear-gradient(135deg, #4757bf, #5a6ad4);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.7rem;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 4px 14px rgba(71, 87, 191, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.cart-pay-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(71, 87, 191, 0.45);
+}
+
+/* ─── Empty state ─────────────────────────────────────────────────── */
+.cart-empty {
+  text-align: center;
+  padding: 56px 20px 48px;
+  grid-column: 1 / -1;
+}
+
+.cart-empty-icon {
+  font-size: 5.5rem;
+  color: #e2e8f0;
+  margin-bottom: 18px;
+  display: block;
+  line-height: 1;
+}
+
+.cart-empty h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.cart-empty p {
+  font-size: 1.5rem;
+  color: #94a3b8;
+  margin-bottom: 26px;
+}
+
+.btn-go-shop {
+  display: inline-block;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #4757bf, #5a6ad4);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(71, 87, 191, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-go-shop:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(71, 87, 191, 0.42);
+  color: #fff;
+}
+
+.cart-pay-btn:active {
+  transform: translateY(0);
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .cart-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .cart-wrapper {
+    padding: 0 16px 48px;
+  }
+
+  .cart th,
+  .cart td {
+    padding: 10px 12px;
+    font-size: 1.3rem;
+  }
+
+  .coupon-row {
+    flex-direction: column;
+  }
+
+  .coupon-input {
+    width: 100%;
+  }
+
+  .btn-coupon-apply,
+  .btn-coupon-remove {
+    width: 100%;
+    text-align: center;
+  }
+}

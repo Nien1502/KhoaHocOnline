@@ -1,0 +1,256 @@
+/* ─── Lesson page ─────────────────────────────────────────────────── */
+.lesson-page {
+  background: #f4f6fb;
+}
+
+.lesson-section {
+  width: min(1360px, 96%);
+  margin: 0 auto 40px;
+  padding-top: 100px;
+}
+
+/* ─── Header row ──────────────────────────────────────────────────── */
+.lesson-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.lesson-title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.back-link {
+  color: #4757bf;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #3346a8;
+  text-decoration: underline;
+}
+
+.lesson-summary {
+  margin: 6px 0 18px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ─── Two-column layout ───────────────────────────────────────────── */
+.lesson-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+}
+
+/* ─── Player panel ────────────────────────────────────────────────── */
+.lesson-player-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+  padding: 16px;
+}
+
+.lesson-player-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #020617;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.main-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #020617;
+}
+
+.player-empty {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 15px;
+  background: rgba(2, 6, 23, 0.82);
+  text-align: center;
+  padding: 20px;
+}
+
+.player-empty.visible {
+  display: flex;
+}
+
+.player-title {
+  margin: 14px 2px 4px;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.player-meta {
+  margin: 0 2px 2px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* ─── Playlist panel ──────────────────────────────────────────────── */
+.lesson-playlist-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+  padding: 14px;
+  max-height: calc(100vh - 130px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.playlist-title {
+  margin: 2px 4px 12px;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+}
+
+.lesson-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lesson-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lesson-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* ─── Playlist item ───────────────────────────────────────────────── */
+.lesson-item {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lesson-item.loading {
+  text-align: center;
+  color: #94a3b8;
+  cursor: default;
+  font-size: 13px;
+}
+
+.lesson-item-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lesson-item-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e8eeff;
+  color: #4757bf;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.lesson-item-title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lesson-item-meta {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.lesson-item:hover {
+  border-color: #7dd3fc;
+  background: #f0f9ff;
+  box-shadow: 0 2px 8px rgba(71, 87, 191, 0.08);
+}
+
+.lesson-item.active {
+  border-color: #4757bf;
+  background: #eef1ff;
+  box-shadow: 0 3px 12px rgba(71, 87, 191, 0.15);
+}
+
+.lesson-item.active .lesson-item-index {
+  background: #4757bf;
+  color: #fff;
+}
+
+.lesson-item.active .lesson-item-title {
+  color: #4757bf;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-playlist-panel {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lesson-section {
+    padding-top: 86px;
+  }
+
+  .lesson-title {
+    font-size: 20px;
+  }
+
+  .player-title {
+    font-size: 18px;
+  }
+
+  .lesson-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

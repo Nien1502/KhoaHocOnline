@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài học — KhoaHocOnl</title>
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="article" />
+  <meta property="og:site_name"   content="KhoaHocOnl" />
+  <meta property="og:title"       content="Bài học — KhoaHocOnl" />
+  <meta property="og:description" content="Xem bài giảng video chất lượng cao từ các giảng viên hàng đầu trên KhoaHocOnl." />
+  <meta property="og:url"         content="https://khoahoconl.onrender.com/lesson.html" />
+  <meta property="og:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta property="og:locale"      content="vi_VN" />
+  <meta name="description"         content="Xem bài giảng video chất lượng cao từ các giảng viên hàng đầu trên KhoaHocOnl." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/assets/css/style.css" />
+  <link rel="stylesheet" href="../src/assets/css/lesson.css" />
+</head>
+<body class="lesson-page">
+
+  <header>
+    <a href="menu.html" class="logo">
+      <i class="fas fa-graduation-cap"></i> KhoaHoc<span>Onl</span>
+    </a>
+    <nav class="navbar">
+      <a href="course.html">Khóa học của tôi</a>
+    </nav>
+    <div class="icons">
+      <a href="course.html" class="fas fa-arrow-left" title="Quay lại khóa học"></a>
+      <a href="login.html" class="fas fa-door-open" data-logout="true" title="Đăng xuất"></a>
+      <span id="userInfo" style="margin-left:10px;font-weight:bold;font-size:1.4rem;"></span>
+    </div>
+  </header>
+
+  <section class="lesson-section">
+    <div class="lesson-head">
+      <h1 id="courseTitle" class="lesson-title">Bài học của khóa học</h1>
+      <a class="back-link" href="course.html">
+        <i class="fas fa-arrow-left"></i> Quay lại khóa học
+      </a>
+    </div>
+    <p id="lessonSummary" class="lesson-summary">Đang tải danh sách bài học...</p>
+
+    <div class="lesson-layout">
+      <section class="lesson-player-panel" aria-live="polite">
+        <div class="lesson-player-wrap">
+          <video id="mainPlayer" class="main-player" controls preload="metadata"></video>
+          <div id="playerEmpty" class="player-empty">Bài học này chưa có video.</div>
+        </div>
+        <h2 id="playerTitle" class="player-title">Đang tải bài học...</h2>
+        <p id="playerMeta" class="player-meta">Vui lòng chờ trong giây lát.</p>
+      </section>
+
+      <aside class="lesson-playlist-panel">
+        <h3 class="playlist-title">
+          <i class="fas fa-list-ul" style="margin-right:8px;color:#4757bf;"></i>Danh sách bài học
+        </h3>
+        <div id="lessonList" class="lesson-list" aria-live="polite">
+          <div class="lesson-item loading">Đang tải dữ liệu...</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const u = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+      if (u) { const el = document.getElementById('userInfo'); if (el) el.textContent = u.username || ''; }
+    })();
+  </script>
+  <script src="../src/js/lesson.js"></script>
+  <script src="../src/js/logout.js"></script>
+  <script src="../src/js/dark-mode.js"></script>
+</body>
+</html>

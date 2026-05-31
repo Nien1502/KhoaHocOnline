@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khóa học của tôi — KhoaHocOnl</title>
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="KhoaHocOnl" />
+  <meta property="og:title"       content="Khóa học của tôi — KhoaHocOnl" />
+  <meta property="og:description" content="Xem và tiếp tục các khóa học bạn đã mua trên KhoaHocOnl." />
+  <meta property="og:url"         content="https://khoahoconl.onrender.com/course.html" />
+  <meta property="og:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta property="og:locale"      content="vi_VN" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Khóa học của tôi — KhoaHocOnl" />
+  <meta name="twitter:description" content="Xem và tiếp tục các khóa học bạn đã mua." />
+  <meta name="twitter:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta name="description"         content="Xem và tiếp tục các khóa học bạn đã mua trên KhoaHocOnl." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/assets/css/style.css" />
+  <link rel="stylesheet" href="../src/assets/css/course.css" />
+</head>
+<body class="course-page">
+
+  <header>
+    <a href="menu.html" class="logo">
+      <i class="fas fa-graduation-cap"></i> KhoaHoc<span>Onl</span>
+    </a>
+    <nav class="navbar">
+      <a href="menu.html">Trang chủ</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+    <div class="icons">
+      <a href="wishlist.html" class="fas fa-heart" title="Yêu thích"></a>
+      <a href="login.html" class="fas fa-door-open" data-logout="true" title="Đăng xuất"></a>
+      <span id="userInfo" style="margin-left:10px;font-weight:bold;font-size:1.4rem;"></span>
+    </div>
+  </header>
+
+  <section class="course-list-section">
+    <h1 class="course-list-title">Khóa học của tôi</h1>
+    <p class="course-list-note">Theo dõi tiến độ học tập và thời lượng từng bài học của bạn.</p>
+    <p id="courseCount" class="course-count">Đang tính tiến độ học...</p>
+    <div id="purchasedCourseList" class="purchased-course-list" aria-live="polite">
+      <div class="course-item loading">Đang tải dữ liệu...</div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const u = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+      if (u) { const el = document.getElementById('userInfo'); if (el) el.textContent = u.username || ''; }
+    })();
+  </script>
+  <script src="../src/js/course.js"></script>
+  <script src="../src/js/logout.js"></script>
+  <script src="../src/js/dark-mode.js"></script>
+</body>
+</html>

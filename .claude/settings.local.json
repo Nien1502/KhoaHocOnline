@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(del \"D:\\\\job\\\\KhoaHocOnl-main\\\\FrontEnd\\\\src\\\\assets\\\\css\\\\responsive.css\" \"D:\\\\job\\\\KhoaHocOnl-main\\\\FrontEnd\\\\src\\\\assets\\\\css\\\\login-responsive.css\" \"D:\\\\job\\\\KhoaHocOnl-main\\\\FrontEnd\\\\src\\\\assets\\\\css\\\\course-responsive.css\" \"D:\\\\job\\\\KhoaHocOnl-main\\\\FrontEnd\\\\src\\\\assets\\\\css\\\\payment-responsive.css\")",
+      "Bash([ -f \"$SRC/assets/css/$f\" ])",
+      "Bash(cp D:/job/KhoaHocOnl-main/FrontEnd/src/assets/css/__TRACKED_VAR__ D:/job/KhoaHocOnl-main/FrontEnd/public/src/assets/css/__TRACKED_VAR__)",
+      "Bash([ -f \"$SRC/js/$f\" ])",
+      "Bash(cp __TRACKED_VAR__/js/__TRACKED_VAR__ __TRACKED_VAR__/js/__TRACKED_VAR__)"
+    ]
+  }
+}

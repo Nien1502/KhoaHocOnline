@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giỏ hàng — KhoaHocOnl</title>
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="KhoaHocOnl" />
+  <meta property="og:title"       content="Giỏ hàng — KhoaHocOnl" />
+  <meta property="og:description" content="Xem lại và thanh toán các khóa học bạn đã chọn trên KhoaHocOnl." />
+  <meta property="og:url"         content="https://khoahoconl.onrender.com/cart.html" />
+  <meta property="og:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta property="og:locale"      content="vi_VN" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Giỏ hàng — KhoaHocOnl" />
+  <meta name="twitter:description" content="Xem lại và thanh toán các khóa học bạn đã chọn." />
+  <meta name="twitter:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta name="description"         content="Xem lại và thanh toán các khóa học bạn đã chọn trên KhoaHocOnl." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="../src/assets/css/style.css" />
+  <link rel="stylesheet" href="../src/assets/css/cart.css" />
+</head>
+<body>
+  <header>
+    <a href="menu.html" class="logo">
+      <i class="fas fa-graduation-cap"></i> KhoaHoc<span>Onl</span>
+    </a>
+    <nav class="navbar">
+      <a href="menu.html">Trang chủ</a>
+      <a href="category.html">Khóa học</a>
+    </nav>
+    <div class="icons">
+      <a href="wishlist.html" class="fas fa-heart" title="Yêu thích"></a>
+      <a href="profile.html" class="fas fa-user-circle" title="Profile"></a>
+      <a href="login.html" class="fas fa-door-open" data-logout="true" title="Đăng xuất"></a>
+      <span id="userInfo" style="margin-left:10px;font-weight:bold;font-size:1.4rem;"></span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="cart-hero">
+    <h1>Giỏ hàng của bạn</h1>
+    <p>Xem lại các khóa học trước khi thanh toán.</p>
+  </div>
+
+  <div class="cart-wrapper">
+    <!-- Cart table -->
+    <div class="cart-table-wrap">
+      <section class="cart">
+        <form action="">
+          <table>
+            <thead>
+              <tr>
+                <th>Khóa học</th>
+                <th>Giá</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </form>
+      </section>
+    </div>
+
+    <!-- Coupon section -->
+    <div class="coupon-section">
+      <p class="coupon-section-title"><i class="fas fa-ticket-alt"></i> Mã giảm giá</p>
+      <div class="coupon-row">
+        <input type="text" id="couponInput" class="coupon-input" placeholder="Nhập mã giảm giá..." maxlength="50" />
+        <button type="button" id="btn-apply-coupon" class="btn-coupon-apply">
+          <i class="fas fa-check"></i> Áp dụng
+        </button>
+        <button type="button" id="btn-remove-coupon" class="btn-coupon-remove" style="display:none;">
+          <i class="fas fa-times"></i> Xóa
+        </button>
+      </div>
+      <p id="coupon-msg" class="coupon-msg"></p>
+    </div>
+
+    <!-- Summary -->
+    <div class="cart-summary">
+      <div class="cart-summary-row" id="price-original" style="display:none;">
+        <span>Giá gốc</span>
+        <span id="original-amount">0&nbsp;đ</span>
+      </div>
+      <div class="cart-summary-row discount" id="price-discount" style="display:none;">
+        <span>Giảm giá</span>
+        <span id="discount-amount">0&nbsp;đ</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Tổng tiền</span>
+        <span id="final-total">0&nbsp;đ</span>
+      </div>
+      <button type="button" id="btn-pay" class="cart-pay-btn">
+        <i class="fas fa-credit-card"></i> Thanh Toán
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const u = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+      if (u) {
+        const el = document.getElementById('userInfo');
+        if (el) el.textContent = u.username || '';
+      }
+    })();
+  </script>
+  <script src="../src/js/cart.js"></script>
+  <script src="../src/js/logout.js"></script>
+  <script src="../src/js/dark-mode.js"></script>
+</body>
+</html>

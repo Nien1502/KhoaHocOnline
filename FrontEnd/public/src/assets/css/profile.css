@@ -1,0 +1,226 @@
+/* ─── Profile page layout ────────────────────────────────────────── */
+.profile-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 110px 20px 40px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────── */
+.profile-sidebar {
+  flex: 1;
+  min-width: 280px;
+  max-width: 320px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  align-self: flex-start;
+  position: sticky;
+  top: 90px;
+}
+
+.profile-sidebar-header {
+  background: linear-gradient(135deg, #4757bf, #5a6ad4);
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  color: #fff;
+}
+
+.profile-sidebar-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.profile-sidebar-role {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 4px 0 0;
+}
+
+.profile-info-body {
+  padding: 20px;
+}
+
+.profile-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.profile-info-row:last-child {
+  border-bottom: none;
+}
+
+.profile-info-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.profile-info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+/* ─── Main panel ─────────────────────────────────────────────────── */
+.profile-main {
+  flex: 3;
+  min-width: 300px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 24px;
+}
+
+.tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: #64748b;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  border-radius: 8px 8px 0 0;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.tab:hover {
+  color: #4757bf;
+  background: rgba(71, 87, 191, 0.06);
+}
+
+.tab.active {
+  color: #4757bf;
+  border-bottom-color: #4757bf;
+  background: rgba(71, 87, 191, 0.06);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ─── Order table ────────────────────────────────────────────────── */
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.order-table th,
+.order-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.order-table th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #64748b;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.order-table tr:hover td {
+  background: #fafcff;
+}
+
+/* ─── Status badges ──────────────────────────────────────────────── */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-SUCCESS,
+.status-badge.status-SUCCESS {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.status-PENDING,
+.status-badge.status-PENDING {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status-FAILED,
+.status-badge.status-FAILED {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+/* ─── Section headings ───────────────────────────────────────────── */
+.course-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 90px 16px 32px;
+    gap: 16px;
+  }
+
+  .profile-sidebar {
+    max-width: 100%;
+    width: 100%;
+    position: static;
+  }
+
+  .tab {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+
+  .order-table th,
+  .order-table td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}

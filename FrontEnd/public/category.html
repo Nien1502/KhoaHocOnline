@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh mục khóa học — KhoaHocOnl</title>
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="KhoaHocOnl" />
+  <meta property="og:title"       content="Danh mục khóa học — KhoaHocOnl" />
+  <meta property="og:description" content="Khám phá hàng trăm khóa học đa dạng, lọc theo chủ đề, giá cả và nhiều tiêu chí khác." />
+  <meta property="og:url"         content="https://khoahoconl.onrender.com/category.html" />
+  <meta property="og:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta property="og:locale"      content="vi_VN" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Danh mục khóa học — KhoaHocOnl" />
+  <meta name="twitter:description" content="Khám phá hàng trăm khóa học đa dạng trên KhoaHocOnl." />
+  <meta name="twitter:image"       content="https://khoahoconl.onrender.com/assets/images/og-banner.png" />
+  <meta name="description"         content="Khám phá hàng trăm khóa học đa dạng, lọc theo chủ đề, giá cả và nhiều tiêu chí khác." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="../src/assets/css/style.css" />
+  <link rel="stylesheet" href="../src/assets/css/category.css" />
+</head>
+<body>
+  <header>
+    <a href="menu.html" class="logo">
+      <i class="fas fa-graduation-cap"></i> KhoaHoc<span>Onl</span>
+    </a>
+    <nav class="navbar">
+      <a href="menu.html">Trang chủ</a>
+      <div class="dropdown">
+        <a href="#" class="dropbtn">Danh mục</a>
+        <div class="dropdown-content" id="categoryDropdownList">
+          <a href="category.html?categoryId=1&name=To%C3%A1n%20h%E1%BB%8Dc">Toán học</a>
+          <a href="category.html?categoryId=2&name=Anh%20v%C4%83n">Anh văn</a>
+          <a href="category.html?categoryId=3&name=Ng%E1%BB%AF%20v%C4%83n">Ngữ văn</a>
+        </div>
+      </div>
+    </nav>
+    <div class="icons">
+      <i class="fas fa-search" id="search-icon"></i>
+      <a href="cart.html" class="fas fa-shopping-cart" title="Giỏ hàng"></a>
+      <a href="wishlist.html" class="fas fa-heart" title="Yêu thích"></a>
+      <a href="login.html" class="fas fa-door-open" data-logout="true" title="Đăng xuất"></a>
+      <span id="userInfo" style="margin-left:10px;font-weight:bold;font-size:1.4rem;"></span>
+    </div>
+  </header>
+
+  <div id="search-form">
+    <input type="search" id="search-box" placeholder="Tìm kiếm khóa học..." />
+    <label for="search-box" class="fas fa-search"></label>
+    <i class="fas fa-times" id="close"></i>
+  </div>
+
+  <section class="main-content">
+    <h1 id="categoryTitle">Danh sách khóa học</h1>
+    <p id="categoryDescription">Khám phá các khóa học phù hợp với bạn.</p>
+
+    <div class="filter-bar">
+      <select id="filterCategory">
+        <option value="">Tất cả danh mục</option>
+      </select>
+      <input type="number" id="filterMinPrice" placeholder="Giá tối thiểu (đ)" />
+      <input type="number" id="filterMaxPrice" placeholder="Giá tối đa (đ)" />
+      <select id="filterSort">
+        <option value="">Mặc định</option>
+        <option value="newest">Mới nhất</option>
+        <option value="price_asc">Giá tăng dần</option>
+        <option value="price_desc">Giá giảm dần</option>
+      </select>
+      <button id="btnFilter"><i class="fas fa-sliders-h"></i> Áp dụng</button>
+    </div>
+  </section>
+
+  <section class="product">
+    <div class="container" id="coursesContainer"></div>
+  </section>
+
+  <script>
+    (function() {
+      const u = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+      if (u) { const el = document.getElementById('userInfo'); if (el) el.textContent = u.username || ''; }
+    })();
+  </script>
+  <script src="../src/js/script.js"></script>
+  <script src="../src/js/category.js"></script>
+  <script src="../src/js/cart.js"></script>
+  <script src="../src/js/logout.js"></script>
+  <script src="../src/js/dark-mode.js"></script>
+</body>
+</html>

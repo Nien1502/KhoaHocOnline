@@ -1,0 +1,285 @@
+/* ─── Course detail page ──────────────────────────────────────────── */
+.detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 104px 20px 48px;
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* ─── Main area ───────────────────────────────────────────────────── */
+.detail-main {
+  flex: 2;
+  min-width: 300px;
+}
+
+.course-img {
+  width: 100%;
+  border-radius: 14px;
+  max-height: 400px;
+  object-fit: cover;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.course-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.course-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course-meta i {
+  color: #4757bf;
+}
+
+.course-desc {
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+/* ─── Sidebar ─────────────────────────────────────────────────────── */
+.detail-sidebar {
+  flex: 1;
+  min-width: 280px;
+  max-width: 340px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+  border: 1px solid #e2e8f0;
+  align-self: flex-start;
+  position: sticky;
+  top: 90px;
+}
+
+.course-price {
+  font-size: 26px;
+  font-weight: 800;
+  color: #4757bf;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+/* ─── Action buttons ──────────────────────────────────────────────── */
+.btn-action {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  text-align: center;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-action:hover {
+  transform: translateY(-1px);
+}
+
+.btn-action:active {
+  transform: translateY(0);
+}
+
+.btn-buy {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+}
+
+.btn-buy:hover {
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.4);
+}
+
+.btn-wishlist {
+  background: #fff;
+  color: #dc2626;
+  border: 2px solid #fca5a5;
+}
+
+.btn-wishlist:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+}
+
+.btn-learn {
+  background: linear-gradient(135deg, #4757bf, #5a6ad4);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(71, 87, 191, 0.3);
+}
+
+.btn-learn:hover {
+  box-shadow: 0 6px 18px rgba(71, 87, 191, 0.4);
+}
+
+/* ─── Review section ──────────────────────────────────────────────── */
+.review-section {
+  margin-top: 40px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.review-section h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.review-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.review-summary h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.review-summary span {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.review-form {
+  margin-top: 20px;
+  display: none;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.review-form h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.review-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  resize: vertical;
+  min-height: 100px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: #0f172a;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review-form textarea:focus {
+  border-color: #4757bf;
+  box-shadow: 0 0 0 3px rgba(71, 87, 191, 0.1);
+}
+
+.review-form select {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: #0f172a;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* ─── Review items ────────────────────────────────────────────────── */
+.review-item {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 16px 0;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-user {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.review-stars {
+  color: #f59e0b;
+  margin: 4px 0 6px;
+  font-size: 15px;
+}
+
+.review-comment {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.review-date {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.star-rating i {
+  color: #f59e0b;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .detail-container {
+    flex-direction: column;
+    padding-top: 96px;
+  }
+
+  .detail-sidebar {
+    max-width: 100%;
+    width: 100%;
+    position: static;
+  }
+
+  .course-title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail-container {
+    padding: 88px 16px 40px;
+  }
+}

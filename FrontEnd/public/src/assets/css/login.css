@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ─── Reset ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Page layout ────────────────────────────────────────────────── */
+body {
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #eef1ff 0%, #f8f9ff 50%, #e8ecff 100%);
+  color: #0f172a;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────── */
+header {
+  background: linear-gradient(90deg, #3b4ec4 0%, #4757bf 55%, #5a6ad4 100%);
+  padding: 14px 5%;
+  box-shadow: 0 3px 20px rgba(71, 87, 191, 0.35);
+}
+
+header .logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.3px;
+  cursor: pointer;
+}
+
+header .logo i {
+  font-size: 22px;
+}
+
+header .logo span {
+  color: #fde68a;
+}
+
+/* ─── Auth card ──────────────────────────────────────────────────── */
+.form-container {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow:
+    0 4px 6px rgba(71, 87, 191, 0.04),
+    0 20px 50px rgba(71, 87, 191, 0.13),
+    0 0 0 1px rgba(71, 87, 191, 0.06);
+  padding: 40px 36px;
+  margin: 40px auto;
+}
+
+.form-container h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 24px;
+  letter-spacing: -0.5px;
+}
+
+/* ─── Input containers ───────────────────────────────────────────── */
+.input-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.input-container input {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-family: 'Nunito', sans-serif;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.input-container input:focus {
+  border-color: #4757bf;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(71, 87, 191, 0.12);
+}
+
+.input-container input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* ─── Password field ─────────────────────────────────────────────── */
+.password-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.password-container input {
+  width: 100%;
+  padding: 13px 50px 13px 16px;
+  font-size: 15px;
+  font-family: 'Nunito', sans-serif;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.password-container input:focus {
+  border-color: #4757bf;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(71, 87, 191, 0.12);
+}
+
+.password-container input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0;
+  outline: none;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: #4757bf;
+}
+
+.toggle-password:focus,
+.toggle-password:active,
+.toggle-password:focus-visible {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+/* ─── Submit button ──────────────────────────────────────────────── */
+button.btn {
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #4757bf, #5a6ad4);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 6px;
+  box-shadow: 0 4px 14px rgba(71, 87, 191, 0.35);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+button.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(71, 87, 191, 0.45);
+}
+
+button.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(71, 87, 191, 0.28);
+}
+
+/* ─── Links ──────────────────────────────────────────────────────── */
+.login-link,
+.register-link {
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.login-link a,
+.register-link a {
+  color: #4757bf;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.login-link a:hover,
+.register-link a:hover {
+  color: #3346a8;
+  text-decoration: underline;
+}
+
+/* ─── Divider ────────────────────────────────────────────────────── */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* ─── Google sign-in button ──────────────────────────────────────── */
+.g_id_signin {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+/* ─── Google message ─────────────────────────────────────────────── */
+#google-login-msg {
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: center;
+  min-height: 20px;
+  font-weight: 600;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .form-container {
+    padding: 30px 24px;
+    margin: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .form-container h1 {
+    font-size: 22px;
+  }
+
+  button.btn {
+    font-size: 15px;
+  }
+}
